@@ -1,0 +1,442 @@
+/* ---------- shared section pieces ---------- */
+.head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 46rem;
+}
+.head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+.head--center .lede {
+  margin-inline: auto;
+}
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--chocolate);
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.7);
+}
+.photo img {
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.02);
+}
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: center;
+}
+.split-layout--flip {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 2.4rem 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.stats dt {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.stats dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--accent);
+}
+
+/* ---------- barbershop: craft ---------- */
+.craft__grid,
+.experience__grid,
+.origin__grid,
+.visit__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.craft__stage,
+.experience__stage,
+.origin__stage,
+.visit__stage {
+  min-height: 60vh; /* the 3D object stands here */
+}
+.craft__tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+}
+.craft__tools figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* ---------- barbershop: experience ---------- */
+.steps {
+  display: grid;
+  gap: 1.6rem;
+}
+.step {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1.4rem;
+  align-items: center;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.step__no {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+}
+.step h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+  margin: 0.2rem 0 0.35rem;
+}
+.step p {
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+.step__img img {
+  top: 0;
+  height: 100%;
+}
+
+/* ---------- barbershop: barbers ---------- */
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  aspect-ratio: 1;
+  margin-bottom: 1.4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--coffee), var(--chocolate));
+  color: var(--caramel-light);
+  box-shadow: inset 0 0 0 1px rgba(216, 171, 120, 0.4), 0 16px 30px -18px rgba(0, 0, 0, 0.6);
+}
+.monogram span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.9rem;
+}
+.monogram--sm {
+  width: 2.8rem;
+  margin: 0;
+  flex: none;
+}
+.monogram--sm span {
+  font-size: 1rem;
+}
+
+/* ---------- barbershop: testimonials ---------- */
+.testimonials__inner {
+  max-width: 60rem;
+  text-align: center;
+}
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  color: var(--caramel);
+  margin-bottom: 2rem;
+}
+.stars svg {
+  fill: currentColor;
+}
+.quote {
+  min-height: 15rem;
+  display: grid;
+  align-content: center;
+  gap: 1.6rem;
+}
+.quote__text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  line-height: 1.35;
+  animation: quote-in 0.9s var(--ease);
+}
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.quote figcaption {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.quote figcaption b {
+  color: var(--caramel-light);
+}
+.quote__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 2.4rem;
+}
+.dots {
+  display: flex;
+  gap: 0.2rem;
+}
+.dot {
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+}
+.dot::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.4s, transform 0.4s var(--ease);
+}
+.dot[aria-selected='true']::before {
+  background: var(--caramel);
+  transform: scale(1.3);
+}
+
+/* ---------- coffee: origin & drifting beans ---------- */
+.drift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.drift-bean {
+  position: absolute;
+  display: block;
+  opacity: 0.7;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5));
+}
+.drift-bean svg {
+  width: 100%;
+  height: auto;
+}
+.origin .wrap {
+  position: relative;
+  z-index: 1;
+}
+.origins {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+.origin-card {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.2rem 1.2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(239, 227, 209, 0.03);
+}
+.origin-card b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  grid-row: span 2;
+  align-self: center;
+}
+.origin-card span {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--caramel);
+}
+.origin-card em {
+  font-family: var(--serif);
+  color: var(--mute);
+}
+.origin__photo {
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+/* ---------- coffee: the pinned pour ---------- */
+.pour {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+/* the photo only fills the text side: this section sits above the 3D canvas, so the cup's side stays clear */
+.pour__bg {
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent);
+  mask-image: linear-gradient(90deg, #000 40%, transparent);
+}
+.pour__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.14;
+  filter: sepia(0.4) blur(2px);
+}
+.pour__inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 7rem 4rem;
+}
+.pour__text {
+  max-width: 34rem;
+}
+.pour__steps {
+  position: relative;
+  min-height: 11rem;
+}
+.pour__step {
+  position: absolute;
+  inset: 0;
+}
+.pour__step:first-child {
+  position: relative;
+}
+html[data-motion='reduced'] .pour__steps {
+  min-height: 0;
+  display: grid;
+  gap: 1.6rem;
+}
+html[data-motion='reduced'] .pour__step {
+  position: relative;
+}
+.pour__step span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--caramel);
+}
+.pour__step h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.9rem;
+  margin: 0.3rem 0 0.5rem;
+}
+.pour__step p {
+  color: var(--mute);
+  max-width: 26rem;
+}
+.pour__hint {
+  margin-top: 2rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.pour__meter {
+  position: relative;
+  width: 2px;
+  height: 14rem;
+  margin-left: auto;
+  margin-right: 2rem;
+  background: var(--line);
+  overflow: hidden;
+}
+.pour__meter i {
+  position: absolute;
+  inset: 0;
+  background: var(--caramel);
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+
+/* ---------- coffee: visit ---------- */
+.hours-list {
+  max-width: 26rem;
+  margin: 2rem 0;
+}
+.visit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem 2rem;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .split-layout,
+  .split-layout--flip,
+  .craft__grid,
+  .experience__grid,
+  .origin__grid,
+  .visit__grid {
+    grid-template-columns: 1fr;
+  }
+  .split-layout--flip .photo {
+    order: -1;
+  }
+  .craft__stage,
+  .experience__stage,
+  .origin__stage,
+  .visit__stage {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .pour__inner {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: 100vh;
+    padding-block: 5rem 3rem;
+  }
+  .pour__bg {
+    display: none;
+  }
+  .pour__meter {
+    display: none;
+  }
+  .pour .display {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .pour__steps {
+    min-height: 9rem;
+  }
+}
+@media (max-width: 560px) {
+  .craft__tools {
+    gap: 0.7rem;
+  }
+  .step {
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+  }
+  .origin-card {
+    grid-template-columns: 1fr;
+  }
+  .origin-card b {
+    grid-row: auto;
+  }
+}
