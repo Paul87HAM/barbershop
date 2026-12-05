@@ -7,7 +7,7 @@ export function Shop() {
   return (
     <section id="shop" className="section theme-black shop">
       <div className="wrap split-layout">
-        <Photo src="/images/barber-chair.jpg" alt="A vintage leather barber chair on a wooden floor" ratio="4 / 5" className="shop__photo" parallax={8} />
+        <Photo src="images/barber-chair.jpg" alt="A vintage leather barber chair on a wooden floor" ratio="4 / 5" className="shop__photo" parallax={8} />
         <div className="split-layout__text">
           <SectionHead eyebrow="The Barbershop" title="A gentleman’s *room* on Bree Street" />
           <p className="body" data-reveal>
@@ -50,11 +50,11 @@ export function Craft() {
           </p>
           <div className="craft__tools">
             <figure data-reveal>
-              <Photo src="/images/barber-scissors.jpg" alt="Damascus steel hair-cutting shears on a dark background" ratio="1 / 1" parallax={6} />
+              <Photo src="images/barber-scissors.jpg" alt="Damascus steel hair-cutting shears on a dark background" ratio="1 / 1" parallax={6} />
               <figcaption>Damascus steel shears</figcaption>
             </figure>
             <figure data-reveal>
-              <Photo src="/images/barber-razor.jpg" alt="A straight razor with a shaving brush and bowl" ratio="1 / 1" parallax={6} />
+              <Photo src="images/barber-razor.jpg" alt="A straight razor with a shaving brush and bowl" ratio="1 / 1" parallax={6} />
               <figcaption>Straight razor &amp; badger brush</figcaption>
             </figure>
           </div>
@@ -91,10 +91,10 @@ export function Barbers({ onBook }) {
 }
 
 const STEPS = [
-  { title: 'The consultation', text: 'Face shape, hair growth, your week ahead. We decide the cut together before a blade comes out.', img: '/images/barber-cut.jpg', alt: 'A barber cutting a client’s hair' },
-  { title: 'The hot towel', text: 'A eucalyptus-steamed towel opens the pores and softens the beard for a closer, kinder shave.', img: '/images/barber-shave.jpg', alt: 'A shaving brush, bowl of lather and razor on dark wood' },
-  { title: 'The cut & the line', text: 'Scissors over comb, clippers where they belong, and a straight-razor line-up for a crisp edge.', img: '/images/barber-beard.jpg', alt: 'A barber trimming a client’s beard' },
-  { title: 'The finish', text: 'Styled with our matte clay or a classic pomade, then a cold rinse, a mirror check and a drink.', img: '/images/barber-pomade.jpg', alt: 'A tin of pomade' },
+  { title: 'The consultation', text: 'Face shape, hair growth, your week ahead. We decide the cut together before a blade comes out.', img: 'images/barber-cut.jpg', alt: 'A barber cutting a client’s hair' },
+  { title: 'The hot towel', text: 'A eucalyptus-steamed towel opens the pores and softens the beard for a closer, kinder shave.', img: 'images/barber-shave.jpg', alt: 'A shaving brush, bowl of lather and razor on dark wood' },
+  { title: 'The cut & the line', text: 'Scissors over comb, clippers where they belong, and a straight-razor line-up for a crisp edge.', img: 'images/barber-beard.jpg', alt: 'A barber trimming a client’s beard' },
+  { title: 'The finish', text: 'Styled with our matte clay or a classic pomade, then a cold rinse, a mirror check and a drink.', img: 'images/barber-pomade.jpg', alt: 'A tin of pomade' },
 ];
 
 export function Experience() {

@@ -1,5 +1,7 @@
 # Hartley Barbers
 
+**Live site: https://paul87ham.github.io/barbershop/**
+
 A front-end barbershop site for Hartley Barbers, 14 Bree Street, Cape Town, built with React, GSAP + ScrollTrigger and Three.js.
 All data is mock data; prices are in South African rand (ZAR). Bookings are simulated and nothing is sent anywhere.
 
@@ -19,7 +21,7 @@ npm run build
 
 - Hero: "Your Style. Your Signature." with an interactive 3D barber chair. It tilts toward the cursor, a warm lamp light follows the cursor, you can drag to turn it and click to spin it. Touch screens get a slow automatic sway; without WebGL an SVG drawing is shown.
 - Services with description, price, duration and a booking button: Classic Haircut, Skin Fade, Low Fade, Mid Fade, High Fade, Beard Trim, Haircut & Beard, Premium Grooming Package.
-- Booking: service → barber → date → time → your details (validated) → confirmation. Mock availability per barber and day (closed Sunday, Saturday 08:00–16:00, other days 08:00–19:00).
+- Booking: service → barber → date → time → your details (validated) → confirmation. The service step has a "Something else" option with a text box for anything not on the list; its price is quoted in store. Mock availability per barber and day (closed Sunday, Saturday 08:00–16:00, other days 08:00–19:00).
 - The Barbershop, Craftsmanship, The Barbers, The Grooming Experience, Testimonials.
 - The 3D chair is hidden over the services and booking sections so it never covers a button. `prefers-reduced-motion` is respected.
 

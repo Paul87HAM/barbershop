@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ANY_BARBER, BARBERS, SERVICES, getBarber, getService, hoursFor, slotsFor } from '../../data/barbershop.js';
+import { ANY_BARBER, BARBERS, OTHER_SERVICE, SERVICES, getBarber, getService, hoursFor, slotsFor } from '../../data/barbershop.js';
 import { formatDay, formatDuration, formatPrice } from '../../lib/format.js';
 import { SectionHead } from '../../components/Bits.jsx';
 import { Icon } from '../../components/Art.jsx';
 
 const STEPS = ['Service', 'Barber', 'Date', 'Time', 'Your details'];
 const EMPTY = { name: '', phone: '', email: '', notes: '', reminder: true };
+const OTHER_MIN = 3; // characters needed to describe a "Something else" request
+
+/** Price line for a service: "Something else" is quoted in the shop. */
+const priceOf = (s) => (s.price == null ? 'Quoted in store' : formatPrice(s.price));
 
 function nextDays(n) {
   const out = [];
@@ -31,6 +35,7 @@ function validate(f) {
 export default function Booking({ preset }) {
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState(null);
+  const [otherText, setOtherText] = useState('');
   const [barberId, setBarberId] = useState(null);
   const [dayKey, setDayKey] = useState(null);
   const [time, setTime] = useState(null);
@@ -83,7 +88,10 @@ export default function Booking({ preset }) {
     }
   }, [step, done]);
 
-  const canNext = [!!service, !!barber, !!day, !!time][step];
+  const isOther = serviceId === OTHER_SERVICE.id;
+  const otherOk = !isOther || otherText.trim().length >= OTHER_MIN;
+  const serviceLabel = (s) => (s.id === OTHER_SERVICE.id && otherText.trim() ? `Other: ${otherText.trim()}` : s.name);
+  const canNext = [!!service && otherOk, !!barber, !!day, !!time][step];
 
   const submit = (e) => {
     e.preventDefault();
@@ -100,6 +108,7 @@ export default function Booking({ preset }) {
       setDone({
         ref: `HB-${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
         service,
+        serviceName: serviceLabel(service),
         barber: assigned,
         day,
         time,
@@ -115,6 +124,7 @@ export default function Booking({ preset }) {
 
   const reset = () => {
     setServiceId(null);
+    setOtherText('');
     setBarberId(null);
     setDayKey(null);
     setTime(null);
@@ -163,12 +173,12 @@ export default function Booking({ preset }) {
                   <div>
                     <dt>Service</dt>
                     <dd>
-                      {done.service.name} · {formatDuration(done.service.minutes)}
+                      {done.serviceName} · {formatDuration(done.service.minutes)}
                     </dd>
                   </div>
                   <div>
                     <dt>Pay at the shop</dt>
-                    <dd>{formatPrice(done.service.price)}</dd>
+                    <dd>{priceOf(done.service)}</dd>
                   </div>
                   <div>
                     <dt>Where</dt>
@@ -202,8 +212,9 @@ export default function Booking({ preset }) {
                 </h3>
 
                 {step === 0 && (
+                  <>
                   <div className="choices" role="radiogroup" aria-label="Service">
-                    {SERVICES.map((s) => (
+                    {[...SERVICES, OTHER_SERVICE].map((s) => (
                       <button
                         key={s.id}
                         type="button"
@@ -217,11 +228,30 @@ export default function Booking({ preset }) {
                       >
                         <span className="choice__name">{s.name}</span>
                         <span className="choice__meta">
-                          {formatDuration(s.minutes)} · {formatPrice(s.price)}
+                          {s.price == null ? `Other · ${priceOf(s)}` : `${formatDuration(s.minutes)} · ${priceOf(s)}`}
                         </span>
                       </button>
                     ))}
                   </div>
+                  {isOther && (
+                    <div className="field field--wide other-field">
+                      <label htmlFor="bk-other">What would you like?</label>
+                      <textarea
+                        id="bk-other"
+                        rows={2}
+                        maxLength={140}
+                        autoFocus
+                        placeholder="e.g. a kids’ cut, grey blending, a hair design"
+                        value={otherText}
+                        onChange={(e) => setOtherText(e.target.value)}
+                        aria-describedby="bk-other-hint"
+                      />
+                      <p className="field__hint" id="bk-other-hint">
+                        {otherOk ? 'We’ll confirm the price and time in the chair.' : 'Describe it in a few words to continue.'}
+                      </p>
+                    </div>
+                  )}
+                  </>
                 )}
 
                 {step === 1 && (
@@ -383,7 +413,7 @@ export default function Booking({ preset }) {
             <dl className="summary">
               <div>
                 <dt>Service</dt>
-                <dd>{service ? service.name : '—'}</dd>
+                <dd>{service ? serviceLabel(service) : '—'}</dd>
               </div>
               <div>
                 <dt>Duration</dt>
@@ -404,7 +434,7 @@ export default function Booking({ preset }) {
             </dl>
             <div className="summary__total">
               <span>Total, paid in store</span>
-              <b>{service ? formatPrice(service.price) : formatPrice(0)}</b>
+              <b className={service?.price == null && service ? 'is-quote' : undefined}>{service ? priceOf(service) : formatPrice(0)}</b>
             </div>
             <p className="summary__fine">Free cancellation up to 4 hours before. 14 Bree Street, Cape Town.</p>
           </aside>

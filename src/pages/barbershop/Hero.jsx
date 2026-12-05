@@ -28,13 +28,13 @@ export default function Hero({ ready, onBook }) {
   return (
     <section id="hero" className="hero hero--barber theme-black" ref={root}>
       <div className="hero__bg" aria-hidden="true">
-        <img src="/images/barber-interior.jpg" alt="" decoding="async" />
+        <img src="images/barber-interior.jpg" alt="" decoding="async" />
         <span className="hero__lamp" />
         <span className="hero__wood" />
       </div>
 
       <figure className="hero__tool" aria-hidden="true">
-        <img src="/images/barber-scissors.jpg" alt="" decoding="async" />
+        <img src="images/barber-scissors.jpg" alt="" decoding="async" />
       </figure>
 
       <div className="hero__ui wrap">

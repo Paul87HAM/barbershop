@@ -14,7 +14,7 @@ export default function Services({ onBook }) {
             title="The *menu* of cuts"
             lede="Every appointment starts with a conversation and ends with a hot towel. Prices include a wash, style and a drink from the bar."
           />
-          <Photo src="/images/barber-beard.jpg" alt="A barber trimming a client’s beard" ratio="16 / 9" className="services__photo" parallax={6} />
+          <Photo src="images/barber-beard.jpg" alt="A barber trimming a client’s beard" ratio="16 / 9" className="services__photo" parallax={6} />
         </div>
 
         <ul className="cards cards--services">

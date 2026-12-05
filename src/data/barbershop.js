@@ -86,7 +86,16 @@ export const HOURS = [
 const OPEN = { 0: null, 6: [8, 16] };
 export const hoursFor = (date) => (date.getDay() in OPEN ? OPEN[date.getDay()] : [8, 19]);
 
-export const getService = (id) => SERVICES.find((s) => s.id === id);
+/** Booking option for anything not on the menu. The customer describes it; the price is quoted in the shop. */
+export const OTHER_SERVICE = {
+  id: 'other',
+  name: 'Something else',
+  desc: 'Colour, a design, a kids’ cut or anything not listed. Tell us what you’d like and we’ll quote it in the chair.',
+  price: null,
+  minutes: 45,
+};
+
+export const getService = (id) => (id === OTHER_SERVICE.id ? OTHER_SERVICE : SERVICES.find((s) => s.id === id));
 export const getBarber = (id) => (id === 'any' ? ANY_BARBER : BARBERS.find((b) => b.id === id));
 
 // Deterministic "already booked" slots so the mock calendar looks lived-in but stays stable.

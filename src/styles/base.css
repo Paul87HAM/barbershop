@@ -456,6 +456,40 @@ html.is-dragging * {
 .theme-cream .field__error {
   color: #9a3f25;
 }
+.field__hint {
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+.field.is-invalid .field__hint {
+  color: #d98b6f;
+}
+.theme-cream .field.is-invalid .field__hint {
+  color: #9a3f25;
+}
+/* "Quoted in store" replaces a price for "Something else", so it sits smaller than a number */
+.summary__total b.is-quote {
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+/* the text box that opens under an "Other" choice */
+.other-field {
+  margin-top: 0.8rem;
+  animation: other-in 0.35s ease both;
+}
+.other-field textarea {
+  min-height: 3.5rem;
+}
+@keyframes other-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .other-field {
+    animation: none;
+  }
+}
 
 /* option pills (sizes, milks, categories, dates, times) */
 .pill {
